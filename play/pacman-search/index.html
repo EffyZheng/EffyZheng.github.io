@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202521">
+  <meta name="description" content="Run BFS, Dijkstra, and A* on an independent, editable-size maze visualization.">
+  <title>Search in a Maze · Pacman Search Lab</title>
+  <script>(()=>{const r=document.documentElement;try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')r.dataset.theme=t}catch{}r.classList.add('js-enabled')})()</script>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body data-page="pacman-search-lab" data-title-en="Search in a Maze · Pacman Search Lab" data-title-zh="迷宫搜索 · Pacman 搜索实验室">
+  <a class="skip-link" href="#main" data-en="Skip to main content" data-zh="跳到主要内容">Skip to main content</a>
+  <header class="site-header" id="top">
+    <a class="wordmark" href="../../" aria-label="Effy Zheng, home">Effy Zheng<span aria-hidden="true">.</span></a>
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="../../" data-en="Home" data-zh="首页">Home</a>
+      <a href="../../projects/" aria-current="page" data-en="Projects" data-zh="项目">Projects</a>
+      <a href="../../about/" data-en="About" data-zh="关于">About</a>
+      <a href="../../explore/" data-en="Explore" data-zh="探索">Explore</a>
+      <a href="../../contact/" data-en="Contact" data-zh="联系">Contact</a>
+    </nav>
+    <div class="site-controls" role="group" aria-label="Page settings">
+      <button id="language-toggle" type="button" aria-label="Switch to Chinese">中文</button>
+      <button id="theme-toggle" type="button" aria-label="Switch to light theme">Light</button>
+    </div>
+  </header>
+  <main class="search-lab" id="main">
+    <a class="case-back" href="../../projects/algorithm-arcade.html"><span aria-hidden="true">←</span><span data-en="Back to Pacman AI Arcade" data-zh="返回 Pacman AI 街机与搜索实验">Back to Pacman AI Arcade</span></a>
+    <header class="search-heading">
+      <p class="section-kicker" data-en="Independent algorithm playground · new illustrative maps" data-zh="独立算法实验 · 新设计的示例地图">Independent algorithm playground · new illustrative maps</p>
+      <h1 data-en="Search, made visible." data-zh="让搜索过程可见。">Search, made visible.</h1>
+      <p class="search-lead" data-en="Run three real graph-search algorithms on a small grid. Step through the frontier, compare explored cells, and see how a heuristic changes the route to the goal." data-zh="在小型网格上运行三种真实的图搜索算法。逐步观察前沿节点、比较探索范围，并查看启发式如何影响通往目标的路线。">Run three real graph-search algorithms on a small grid. Step through the frontier, compare explored cells, and see how a heuristic changes the route to the goal.</p>
+    </header>
+    <section class="search-workspace" aria-labelledby="workspace-title">
+      <div class="search-sidebar">
+        <p class="page-context" data-en="Set the experiment" data-zh="设置实验">Set the experiment</p>
+        <h2 id="workspace-title" data-en="Choose a search strategy" data-zh="选择搜索策略">Choose a search strategy</h2>
+        <label class="search-field"><span data-en="Algorithm" data-zh="算法">Algorithm</span>
+          <select id="algorithm-select" disabled>
+            <option value="bfs" data-en="Breadth-first search (BFS)" data-zh="广度优先搜索（BFS）">Breadth-first search (BFS)</option>
+            <option value="dijkstra" data-en="Dijkstra's algorithm" data-zh="Dijkstra 算法">Dijkstra's algorithm</option>
+            <option value="astar" selected data-en="A* search" data-zh="A* 搜索">A* search</option>
+          </select>
+        </label>
+        <label class="search-field"><span data-en="Maze" data-zh="地图">Maze</span>
+          <select id="maze-select" disabled>
+            <option value="corners" data-en="Winding corridor" data-zh="蜿蜒走廊">Winding corridor</option>
+            <option value="weighted" data-en="Costly ground" data-zh="高代价地形">Costly ground</option>
+            <option value="open" data-en="Open field" data-zh="开放区域">Open field</option>
+          </select>
+        </label>
+        <div class="search-actions" role="group" aria-label="Search controls">
+          <button id="step-search" type="button" disabled data-en="Step" data-zh="下一步">Step</button>
+          <button id="run-search" type="button" disabled data-en="Run search" data-zh="运行搜索">Run search</button>
+          <button id="reset-search" type="button" disabled data-en="Reset" data-zh="重置">Reset</button>
+        </div>
+        <p class="search-status" id="search-status" aria-live="polite" aria-atomic="true" data-en="Turn on JavaScript to run the algorithms. The example below shows the map format." data-zh="启用 JavaScript 后即可运行算法。下方示例展示地图符号。">Turn on JavaScript to run the algorithms. The example below shows the map format.</p>
+        <div class="search-legend" aria-label="Map legend">
+          <span><i class="legend-start" aria-hidden="true"></i><span data-en="Start" data-zh="起点">Start</span></span>
+          <span><i class="legend-goal" aria-hidden="true"></i><span data-en="Goal" data-zh="目标">Goal</span></span>
+          <span><i class="legend-open" aria-hidden="true"></i><span data-en="Frontier" data-zh="待探索">Frontier</span></span>
+          <span><i class="legend-visited" aria-hidden="true"></i><span data-en="Explored" data-zh="已探索">Explored</span></span>
+          <span><i class="legend-path" aria-hidden="true"></i><span data-en="Route" data-zh="路线">Route</span></span>
+        </div>
+        <p class="search-cost-note" data-en="The ~ tiles cost 5 to enter. BFS counts every move as one step; Dijkstra and A* minimize travel cost. A* uses Manhattan distance, which remains a lower bound here." data-zh="进入 ~ 地形的代价为 5。BFS 将每一步视为相同代价；Dijkstra 与 A* 最小化总移动代价。A* 使用曼哈顿距离，在此地图中仍是可采纳的下界。">The ~ tiles cost 5 to enter. BFS counts every move as one step; Dijkstra and A* minimize travel cost. A* uses Manhattan distance, which remains a lower bound here.</p>
+      </div>
+      <div class="search-stage">
+        <div class="search-stage-top"><p class="page-context" id="maze-title" data-en="Winding corridor" data-zh="蜿蜒走廊">Winding corridor</p><p class="search-metrics"><span data-en="Expanded" data-zh="已扩展">Expanded</span> <strong id="expanded-count">0</strong><span aria-hidden="true">·</span><span data-en="Frontier" data-zh="前沿">Frontier</span> <strong id="frontier-count">1</strong><span aria-hidden="true">·</span><span data-en="Cost" data-zh="代价">Cost</span> <strong id="path-cost">—</strong></p></div>
+        <div id="maze-grid" class="maze-grid" role="img" aria-label="Static example grid. Start at upper left, goal at lower right; turn on JavaScript to run search.">
+          <span class="maze-cell start">S</span><span class="maze-cell open">·</span><span class="maze-cell open">·</span><span class="maze-cell open">·</span><span class="maze-cell open">·</span>
+          <span class="maze-cell open">·</span><span class="maze-cell wall"> </span><span class="maze-cell wall"> </span><span class="maze-cell open">·</span><span class="maze-cell open">·</span>
+          <span class="maze-cell open">·</span><span class="maze-cell open">·</span><span class="maze-cell open">·</span><span class="maze-cell wall"> </span><span class="maze-cell open">·</span>
+          <span class="maze-cell open">·</span><span class="maze-cell wall"> </span><span class="maze-cell wall"> </span><span class="maze-cell open">·</span><span class="maze-cell goal">G</span>
+        </div>
+        <p class="search-map-caption" id="map-caption" data-en="A hand-authored teaching grid; it is not a FIT3080 map or recorded assignment trace." data-zh="手工设计的教学网格，并非 FIT3080 地图或作业执行轨迹。">A hand-authored teaching grid; it is not a FIT3080 map or recorded assignment trace.</p>
+        <div class="search-summary"><span class="page-context" data-en="What the algorithm is doing" data-zh="算法当前步骤">What the algorithm is doing</span><p id="step-explanation" data-en="The frontier begins at S. Choose Step to expand one node at a time, or Run to continue until the goal is reached." data-zh="前沿从 S 开始。点击“下一步”逐个扩展节点，或点击“运行搜索”直到找到目标。">The frontier begins at S. Choose Step to expand one node at a time, or Run to continue until the goal is reached.</p></div>
+      </div>
+    </section>
+    <section class="search-reading" aria-labelledby="algorithm-notes-title">
+      <div><p class="section-kicker" data-en="Read the comparison" data-zh="理解算法差异">Read the comparison</p><h2 id="algorithm-notes-title" data-en="Same map. Different priorities." data-zh="同一张地图，不同的搜索优先级。">Same map. Different priorities.</h2></div>
+      <div class="search-methods"><article><h3>BFS</h3><p data-en="A FIFO queue explores by number of edges. It returns a path with the fewest moves when all moves have equal cost." data-zh="FIFO 队列按边数逐层探索。当每步代价相同时，它会找到移动次数最少的路径。">A FIFO queue explores by number of edges. It returns a path with the fewest moves when all moves have equal cost.</p></article><article><h3>Dijkstra</h3><p data-en="A lowest-cost frontier explores by accumulated travel cost. It handles non-negative terrain costs without a heuristic." data-zh="始终优先扩展累计代价最低的前沿节点。它不依赖启发式，可处理非负地形代价。">A lowest-cost frontier explores by accumulated travel cost. It handles non-negative terrain costs without a heuristic.</p></article><article><h3>A*</h3><p data-en="The priority is path cost so far plus a lower-bound estimate to the goal. On these four-connected grids, Manhattan distance is consistent with the movement model." data-zh="优先级由已走路径代价与到目标的下界估计组成。在这些四方向网格中，曼哈顿距离与移动规则相容。">The priority is path cost so far plus a lower-bound estimate to the goal. On these four-connected grids, Manhattan distance is consistent with the movement model.</p></article></div>
+    </section>
+    <p class="search-provenance" data-en="This is a new, AI-assisted educational implementation. The algorithms operate on the included toy grids in your browser. It uses no FIT3080 source code, maps, supplied tests or recorded assignment output; the historical coursework used a separate course-provided environment." data-zh="这是独立编写并使用 AI 辅助的教学实现。算法在浏览器中对内置示例网格执行；未使用 FIT3080 源代码、地图、课程测试或记录的作业输出。历史课程作业运行于另一套课程提供的环境。">This is a new, AI-assisted educational implementation. The algorithms operate on the included toy grids in your browser. It uses no FIT3080 source code, maps, supplied tests or recorded assignment output; the historical coursework used a separate course-provided environment.</p>
+  </main>
+  <footer class="site-footer"><a class="footer-mark" href="../../">EZ.</a><a class="footer-email" href="mailto:wzhe0035@student.monash.edu">wzhe0035@student.monash.edu</a><span>© <span id="footer-year">2026</span> Effy Zheng</span></footer>
+  <script src="../../main.js" defer></script>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

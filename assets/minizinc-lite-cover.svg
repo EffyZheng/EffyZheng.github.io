@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="800" viewBox="0 0 640 800" role="img" aria-labelledby="title desc">
+  <title id="title">MiniZinc-Lite — documented syntax example</title>
+  <desc id="desc">A typographic conceptual cover showing a valid two-variable finite-domain model syntax documented with the project. It is not a captured interface or a solver output.</desc>
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#211a2b"/><stop offset=".55" stop-color="#462b43"/><stop offset="1" stop-color="#8c4c4d"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2c47a"/><stop offset="1" stop-color="#f28d6d"/></linearGradient>
+    <pattern id="grain" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".65" fill="#fff" opacity=".12"/></pattern>
+  </defs>
+  <rect width="640" height="800" fill="url(#ground)"/>
+  <rect width="640" height="800" fill="url(#grain)"/>
+  <text x="48" y="58" fill="#f1e8dd" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">FIT2102 / HASKELL + TYPESCRIPT</text>
+  <text x="48" y="150" fill="#f7efe4" font-family="Arial,sans-serif" font-size="58" font-weight="700" letter-spacing="-3">Make a model.</text>
+  <text x="48" y="211" fill="#f7efe4" font-family="Arial,sans-serif" font-size="58" font-weight="700" letter-spacing="-3">Find an assignment.</text>
+  <g transform="translate(48 290)">
+    <text x="0" y="0" fill="#f1c984" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">DOCUMENTED SUBSET · CONCEPTUAL SYNTAX</text>
+    <rect x="0" y="24" width="544" height="244" rx="4" fill="#17151d" fill-opacity=".78" stroke="#e8d6c3" stroke-opacity=".22"/>
+    <g font-family="monospace" font-size="17">
+      <text x="22" y="66" fill="#8d8790">01</text><text x="58" y="66" fill="#d8c5df">array</text><text x="121" y="66" fill="#eee4d8">[1..2] of var 1..2: q;</text>
+      <text x="22" y="112" fill="#8d8790">02</text><text x="58" y="112" fill="#d8c5df">constraint</text><text x="174" y="112" fill="#f0bd78">allDifferent</text><text x="302" y="112" fill="#eee4d8">(q);</text>
+      <text x="22" y="158" fill="#8d8790">03</text><text x="58" y="158" fill="#d8c5df">solve</text><text x="122" y="158" fill="#f0bd78">satisfy</text><text x="204" y="158" fill="#eee4d8">;</text>
+    </g>
+    <path d="M22 188H522" stroke="#e8d6c3" stroke-opacity=".22"/>
+    <text x="22" y="222" fill="#c9c0bd" font-family="Arial,sans-serif" font-size="14">Finite domains · arrays · allDifferent</text>
+  </g>
+  <text x="48" y="660" fill="url(#accent)" font-family="Arial,sans-serif" font-size="82" font-weight="700" letter-spacing="-5">Constraint</text>
+  <text x="48" y="746" fill="#f7efe4" font-family="Arial,sans-serif" font-size="82" font-weight="700" letter-spacing="-5">to solution.</text>
+  <text x="592" y="780" text-anchor="end" fill="#eaded0" font-family="Arial,sans-serif" font-size="11" letter-spacing="1.3">NOT A UI CAPTURE OR SOLVER OUTPUT</text>
+</svg>

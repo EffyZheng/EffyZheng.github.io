@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#202521">
+  <meta name="description" content="A deterministic, independently implemented turn-based cold-weather survival game." ><title>Frostline · Independent survival simulation</title>
+  <script>(()=>{const r=document.documentElement;try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')r.dataset.theme=t}catch{}r.classList.add('js-enabled')})()</script>
+  <link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="game.css"><link rel="icon" href="../../favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+</head>
+<body data-page="winter-simulation" data-title-en="Frostline · Independent survival simulation" data-title-zh="霜线 · 独立生存模拟">
+  <a class="skip-link" href="#main" data-en="Skip to main content" data-zh="跳到主要内容">Skip to main content</a>
+  <header class="site-header" id="top"><a class="wordmark" href="../../" aria-label="Effy Zheng, home">Effy Zheng<span aria-hidden="true">.</span></a><nav class="primary-nav" aria-label="Primary navigation"><a href="../../" data-en="Home" data-zh="首页">Home</a><a href="../../projects/" aria-current="page" data-en="Projects" data-zh="项目">Projects</a><a href="../../about/" data-en="About" data-zh="关于">About</a><a href="../../explore/" data-en="Explore" data-zh="探索">Explore</a><a href="../../contact/" data-en="Contact" data-zh="联系">Contact</a></nav><div class="site-controls" role="group" aria-label="Page settings"><button id="language-toggle" type="button" aria-label="Switch to Chinese">中文</button><button id="theme-toggle" type="button" aria-label="Switch to light theme">Light</button></div></header>
+  <main class="frost-page" id="main">
+    <a class="case-back" href="../../playground/"><span aria-hidden="true">←</span><span data-en="Back to projects" data-zh="返回项目">Back to projects</span></a>
+    <header class="frost-intro"><p class="section-kicker" data-en="Independent browser game · deterministic rules" data-zh="独立浏览器游戏 · 确定性规则">Independent browser game · deterministic rules</p><h1><span class="frost-title-name">Frostline</span><span class="frost-title-direction" data-en="Northbound" data-zh="向北">Northbound</span></h1><p data-en="A short, turn-based journey across a cold route. Balance warmth, food and energy as you choose when to move, forage, rest or build a fire." data-zh="一段穿越寒冷路线的回合制短途旅程。你需要在移动、觅食、休息和生火之间做出选择，平衡体温、食物与精力。">A short, turn-based journey across a cold route. Balance warmth, food and energy as you choose when to move, forage, rest or build a fire.</p><p class="frost-boundary" data-en="An independently implemented portfolio simulation. It is not the FIT2099 Java game and does not use its code, engine, characters, map or Gemini integration." data-zh="这是为作品集独立实现的模拟游戏，并非 FIT2099 Java 游戏，也未使用该课程项目的代码、引擎、角色、地图或 Gemini 集成。">An independently implemented portfolio simulation. It is not the FIT2099 Java game and does not use its code, engine, characters, map or Gemini integration.</p></header>
+    <section class="game-layout" aria-label="Frostline game">
+      <div class="route-panel">
+        <div class="route-heading"><p class="page-context" data-en="THE NORTHBOUND ROUTE" data-zh="北行路线">THE NORTHBOUND ROUTE</p><p><span data-en="Day" data-zh="第">Day</span> <output id="day-value">1</output><span data-en="/ 9" data-zh=" / 9"> / 9</span></p></div>
+        <ol class="route-map" id="route-map" aria-label="Route from pine forest to cabin">
+          <li data-place="0" class="is-current"><span class="route-pin" aria-hidden="true"></span><span data-en="Pine forest" data-zh="松林">Pine forest</span></li>
+          <li data-place="1"><span class="route-pin" aria-hidden="true"></span><span data-en="Wind ridge" data-zh="风脊">Wind ridge</span></li>
+          <li data-place="2"><span class="route-pin" aria-hidden="true"></span><span data-en="Frozen creek" data-zh="冰溪">Frozen creek</span></li>
+          <li data-place="3"><span class="route-pin" aria-hidden="true"></span><span data-en="North pass" data-zh="北隘口">North pass</span></li>
+          <li data-place="4"><span class="route-pin" aria-hidden="true"></span><span data-en="Cabin" data-zh="木屋">Cabin</span></li>
+        </ol>
+        <p class="place-now"><span data-en="Current location" data-zh="当前位置">Current location</span><strong id="place-name">Pine forest</strong></p>
+        <div class="resource-readout" aria-label="Supplies">
+          <p><span data-en="Provisions" data-zh="口粮">Provisions</span><output id="food-value">2</output></p>
+          <p><span data-en="Firewood" data-zh="柴火">Firewood</span><output id="fuel-value">1</output></p>
+        </div>
+      </div>
+      <div class="status-panel">
+        <p class="page-context" data-en="CONDITION" data-zh="状态">CONDITION</p>
+        <div class="meter-row"><div><label for="health-meter" data-en="Health" data-zh="健康">Health</label><progress id="health-meter" max="100" value="100">100%</progress></div><output id="health-value">100</output></div>
+        <div class="meter-row"><div><label for="warmth-meter" data-en="Warmth" data-zh="体温">Warmth</label><progress id="warmth-meter" max="100" value="72">72%</progress></div><output id="warmth-value">72</output></div>
+        <div class="meter-row"><div><label for="energy-meter" data-en="Energy" data-zh="精力">Energy</label><progress id="energy-meter" max="100" value="64">64%</progress></div><output id="energy-value">64</output></div>
+        <p class="weather-note" id="weather-note" data-en="Night cools the route by 4 points." data-zh="入夜后路线体温将下降 4 点。">Night cools the route by 4 points.</p>
+      </div>
+      <div class="actions-panel">
+        <p class="page-context" data-en="CHOOSE ONE ACTION" data-zh="选择一项行动">CHOOSE ONE ACTION</p>
+        <div class="action-list">
+          <button type="button" data-action="travel" disabled><span class="action-index">01</span><span><strong data-en="Travel onward" data-zh="继续前进">Travel onward</strong><small data-en="Move one stop; use food if available, otherwise lose health." data-zh="前进一站；有口粮时消耗一份，否则损失健康。">Move one stop; use food if available, otherwise lose health.</small></span><span aria-hidden="true">↗</span></button>
+          <button type="button" data-action="forage" disabled><span class="action-index">02</span><span><strong data-en="Search this place" data-zh="搜寻此处">Search this place</strong><small data-en="Collect the route's remaining food and firewood." data-zh="收集此处剩余的口粮和柴火。">Collect the route's remaining food and firewood.</small></span><span aria-hidden="true">＋</span></button>
+          <button type="button" data-action="fire" disabled><span class="action-index">03</span><span><strong data-en="Build a small fire" data-zh="生一小堆火">Build a small fire</strong><small data-en="Spend one firewood to restore warmth before night." data-zh="消耗一份柴火，在入夜前恢复体温。">Spend one firewood to restore warmth before night.</small></span><span aria-hidden="true">♨</span></button>
+          <button type="button" data-action="rest" disabled><span class="action-index">04</span><span><strong data-en="Rest briefly" data-zh="短暂休息">Rest briefly</strong><small data-en="Recover energy, but the weather still advances." data-zh="恢复精力，但天气仍会变化。">Recover energy, but the weather still advances.</small></span><span aria-hidden="true">↻</span></button>
+          <button type="button" data-action="eat" disabled><span class="action-index">05</span><span><strong data-en="Eat a provision" data-zh="吃一份口粮">Eat a provision</strong><small data-en="Restore a little health and energy." data-zh="恢复少量健康与精力。">Restore a little health and energy.</small></span><span aria-hidden="true">·</span></button>
+        </div>
+        <p class="game-status" id="game-status" role="status" aria-live="polite" data-en="Choose an action. Each choice advances one day." data-zh="选择一项行动。每次选择都会推进一天。">Choose an action. Each choice advances one day.</p>
+        <button class="reset-game" id="reset-game" type="button" disabled data-en="Start over" data-zh="重新开始">Start over</button>
+      </div>
+      <div class="log-panel"><p class="page-context" data-en="JOURNAL" data-zh="旅途记录">JOURNAL</p><ol id="event-log" aria-live="polite"><li data-en="The cabin is four stops north. Keep moving, but watch the cold." data-zh="木屋在北方四站之外。继续前行，同时留意寒冷。">The cabin is four stops north. Keep moving, but watch the cold.</li></ol></div>
+    </section>
+    <noscript><section class="static-rules"><h2>How the simulation works · 游戏规则</h2><p>Each action advances a day. Travel advances one route stop and uses a provision; forage grants a location-specific cache once; firewood restores warmth; rest restores energy. Night cold lowers warmth, and low warmth or energy can reduce health. Reach the cabin by the end of day 9 with health above zero.</p><p>每项行动都会推进一天。前进一站会消耗一份口粮；每个地点只能搜寻一次补给；柴火可恢复体温，休息可恢复精力。入夜后体温下降，体温或精力过低会损失健康。请在第 9 天结束前抵达木屋，并保持健康值大于零。</p></section></noscript>
+    <footer class="play-foot"><a href="../../playground/" data-en="Return to projects" data-zh="返回项目">Return to projects</a><a href="../../projects/" data-en="Browse the exhibition" data-zh="浏览项目展览">Browse the exhibition</a></footer>
+  </main>
+  <footer class="site-footer"><a class="footer-mark" href="../../">EZ.</a><a class="footer-email" href="mailto:wzhe0035@student.monash.edu">wzhe0035@student.monash.edu</a><span>© <span id="footer-year">2026</span> Effy Zheng</span></footer>
+  <script src="../../main.js" defer></script><script type="module" src="game.mjs"></script>
+</body>
+</html>

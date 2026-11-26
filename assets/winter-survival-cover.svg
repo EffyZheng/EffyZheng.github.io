@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="800" viewBox="0 0 640 800" role="img" aria-labelledby="title desc">
+  <title id="title">Winter Survival — conceptual landscape</title>
+  <desc id="desc">A conceptual winter landscape with a small camp beneath a moon. It is not a gameplay capture or a map of the course game.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#152c37"/><stop offset=".62" stop-color="#315563"/><stop offset="1" stop-color="#8da9a5"/></linearGradient>
+    <linearGradient id="snow" x2="0" y2="1"><stop stop-color="#e4e7d9"/><stop offset="1" stop-color="#a7b9af"/></linearGradient>
+    <pattern id="grain" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".7" fill="#fff" opacity=".25"/><circle cx="12" cy="11" r=".55" fill="#d4e0d8" opacity=".2"/></pattern>
+  </defs>
+  <rect width="640" height="800" fill="url(#sky)"/>
+  <circle cx="470" cy="190" r="82" fill="#f0dfb1" opacity=".96"/><circle cx="470" cy="190" r="112" fill="none" stroke="#d8d7bc" opacity=".24"/>
+  <path d="M0 447 118 319l85 92 126-198 133 183 65-80 113 137v347H0Z" fill="#506d70"/>
+  <path d="m85 355 118 56 126-198 54 75-39 2-27 33-20-9-40 47-34-14-37 47-34-5-67 29Z" fill="#d7ded1" opacity=".92"/>
+  <path d="M0 535q122-88 239-12t215-26q93-57 186-9v312H0Z" fill="url(#snow)"/>
+  <path d="M0 628q128-72 265-10t206-14q79-39 169 4v192H0Z" fill="#c2d0c7"/>
+  <path d="M0 705q118-38 221-3t206-7q112-30 213 11v94H0Z" fill="#e1e3d7"/>
+  <g fill="none" stroke="#edf1e8" stroke-width="2" opacity=".64"><path d="M24 575q86-48 170-4"/><path d="M390 571q89-50 194-15"/><path d="M172 670q89-30 165 9"/></g>
+  <g transform="translate(309 518)"><path d="m0 42 54-65 53 65Z" fill="#263a39"/><path d="m54-23 53 65H54Z" fill="#d17c4d"/><path d="M47 42h16v28H47Z" fill="#e8c690"/><path d="M9 48h90" stroke="#263a39" stroke-width="3"/></g>
+  <g fill="#f0dfb1"><circle cx="87" cy="170" r="3"/><circle cx="151" cy="111" r="2"/><circle cx="265" cy="194" r="2.5"/><circle cx="552" cy="302" r="3"/><circle cx="366" cy="97" r="2"/></g>
+  <rect width="640" height="800" fill="url(#grain)"/>
+  <text x="42" y="66" fill="#f3f0df" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">WINTER / SYSTEMS</text>
+</svg>

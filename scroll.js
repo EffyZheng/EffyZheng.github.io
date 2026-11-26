@@ -1,6 +1,8 @@
 // Sticky card stack — entrance animations + depth scale/opacity on covered sections
 (function () {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || typeof IntersectionObserver !== 'function') return;
+
   const cards   = Array.from(document.querySelectorAll('.section-card'));
 
   // Hero has .hero-content instead of .section-card — track it separately
@@ -15,22 +17,17 @@
   const entryObs = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      entry.target.closest('section').classList.add('is-visible');
+      const section = entry.target.closest('section');
+      section.classList.replace('is-awaiting-entry', 'is-visible');
       entryObs.unobserve(entry.target);
     });
   }, { threshold: 0.02, rootMargin: '0px 0px -20px 0px' });
 
-  // Hero is always "entered" immediately (it's the first thing visible)
   const heroSection = document.getElementById('hero');
-  if (heroSection) heroSection.classList.add('is-visible');
 
-  cards.forEach(card => {
-    if (reduced) {
-      card.closest('section').classList.add('is-visible');
-    } else {
-      entryObs.observe(card);
-    }
-  });
+  // Hide cards only after all observers are registered.
+  cards.forEach(card => entryObs.observe(card));
+  cards.forEach(card => card.closest('section').classList.add('is-awaiting-entry'));
 
   // ── Depth scale / opacity ─────────────────────────────────
   // As the next section slides up and covers the current one, the current
@@ -48,8 +45,6 @@
   // Its natural top is 0, so scrolledPast = scrollY exactly.
   // We fade .hero-content over the last FADE px of the hero section height,
   // which aligns with the moment About slides in and covers it.
-  if (reduced) return;
-
   const FADE = 280;
 
   function applyFade(el, scrolledPast, sectionH, scale) {

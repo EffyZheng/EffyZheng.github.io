@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18211d">
+  <meta name="description" content="A browser-native arcade about reading and matching falling eight-bit values.">
+  <script>(()=>{const r=document.documentElement;try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')r.dataset.theme=t}catch{}r.classList.add('js-enabled')})()</script>
+  <title>Hexfall · Bit Flip Arcade</title>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="arcade.css">
+  <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body data-page="bit-flip-arcade" data-title-en="Hexfall · Bit Flip Arcade" data-title-zh="Hexfall · 位元街机">
+  <a class="skip-link" href="#main" data-en="Skip to main content" data-zh="跳到主要内容">Skip to main content</a>
+  <header class="site-header" id="top">
+    <a class="wordmark" href="../../" aria-label="Effy Zheng, home">Effy Zheng<span aria-hidden="true">.</span></a>
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="../../" data-en="Home" data-zh="首页">Home</a>
+      <a href="../../projects/" data-en="Projects" data-zh="项目">Projects</a>
+      <a href="../../playground/" data-en="Playground" data-zh="互动实验室">Playground</a>
+      <a href="../../about/" data-en="About" data-zh="关于">About</a>
+      <a href="../../contact/" data-en="Contact" data-zh="联系">Contact</a>
+    </nav>
+    <div class="site-controls" role="group" aria-label="Page settings"><button id="language-toggle" type="button" aria-label="Switch to Chinese">中文</button><button id="theme-toggle" type="button" aria-label="Switch to light theme">Light</button></div>
+  </header>
+  <main id="main" class="arcade-page">
+    <div class="arcade-backlinks"><a class="case-back" href="../../playground/"><span aria-hidden="true">←</span><span data-en="Back to projects" data-zh="返回项目">Back to projects</span></a><a href="../bit-flip/" data-en="Try the ring puzzle" data-zh="体验环形位谜题">Try the ring puzzle</a></div>
+    <header class="arcade-heading"><p class="section-kicker" data-en="Independent arcade modernization · browser-native" data-zh="独立街机式改编 · 浏览器原生实现">Independent arcade modernization · browser-native</p><h1><span data-en="Hexfall" data-zh="Hexfall">Hexfall</span><b aria-hidden="true">.</b></h1><p class="arcade-lead" data-en="Read the falling byte. Set the eight switches. Fire when your code lines up." data-zh="读懂下落的字节，设置八个位开关，在编码吻合时开火。">Read the falling byte. Set the eight switches. Fire when your code lines up.</p></header>
+
+    <section class="arcade-shell" aria-labelledby="arena-title">
+      <div class="arcade-scorebar" aria-label="Run statistics">
+        <div><span data-en="Score" data-zh="得分">Score</span><strong id="score-value">0</strong></div>
+        <div><span data-en="Lives" data-zh="生命">Lives</span><strong id="lives-value">♥ ♥ ♥</strong></div>
+        <div><span data-en="Combo" data-zh="连击">Combo</span><strong id="combo-value">—</strong></div>
+        <div><span data-en="Wave" data-zh="波次">Wave</span><strong id="wave-value">01</strong></div>
+      </div>
+      <h2 class="visually-hidden" id="arena-title" data-en="Hexfall game arena" data-zh="Hexfall 游戏区域">Hexfall game arena</h2>
+      <div class="arcade-static-scene" role="img" aria-label="Static example target 0xA7, binary 10100111, in lane five"><span>0xA7<small>10100111</small></span><i aria-hidden="true"></i><b aria-hidden="true">▲</b></div>
+      <canvas id="arcade-canvas" width="960" height="540" aria-label="Falling binary and hexadecimal targets in eight lanes" aria-describedby="arcade-a11y-help"></canvas><ol id="target-summary" class="visually-hidden" aria-label="Active target values"></ol>
+      <p class="arcade-nojs" data-en="Static example: target 0xA7 (10100111). Enable JavaScript to start the falling-target arcade; controls stay disabled until the game engine loads." data-zh="静态示例：目标 0xA7（10100111）。启用 JavaScript 后即可开始下落目标街机；引擎加载前控制按钮保持禁用。">Static example: target 0xA7 (10100111). Enable JavaScript to start the falling-target arcade; controls stay disabled until the game engine loads.</p>
+      <div class="arcade-config" role="group" aria-label="Game settings">
+        <label><span data-en="Challenge" data-zh="挑战模式">Challenge</span><select id="mode-select" disabled><option value="mixed" data-en="Mixed stream" data-zh="混合流">Mixed stream</option><option value="hex" data-en="Hexadecimal" data-zh="十六进制">Hexadecimal</option><option value="binary" data-en="Binary" data-zh="二进制">Binary</option></select></label>
+        <label><span data-en="Pace" data-zh="节奏">Pace</span><select id="difficulty-select" disabled><option value="easy" data-en="Easy" data-zh="轻松">Easy</option><option value="standard" selected data-en="Standard" data-zh="标准">Standard</option><option value="hard" data-en="Fast" data-zh="快速">Fast</option></select></label>
+        <button id="start-button" type="button" disabled data-en="Start run" data-zh="开始游戏">Start run</button>
+        <button id="pause-button" type="button" disabled data-en="Pause" data-zh="暂停">Pause</button>
+        <button id="restart-button" type="button" disabled data-en="Restart" data-zh="重新开始">Restart</button>
+        <button id="sound-button" type="button" disabled aria-pressed="false" data-en="Sound off" data-zh="音效关闭">Sound off</button>
+      </div>
+      <p id="arcade-status" class="arcade-status" role="status" aria-live="polite" aria-atomic="true" data-en="Choose a challenge and pace, then start. Match the complete byte to hit a target." data-zh="选择挑战模式与节奏后开始。完整匹配字节才能击中目标。">Choose a challenge and pace, then start. Match the complete byte to hit a target.</p>
+
+      <div class="byte-console">
+        <div class="byte-console-head"><div><p class="page-context" data-en="Your byte" data-zh="你的字节">Your byte</p><h3 data-en="Set the code" data-zh="设置编码">Set the code</h3></div><p class="byte-live"><span id="byte-binary">00000000</span><b id="byte-hex">0x00</b></p></div>
+        <ol id="byte-switches" class="byte-switches" aria-label="Eight-bit byte controls"></ol>
+        <div class="player-controls">
+          <span data-en="Move lane" data-zh="移动通道">Move lane</span>
+          <button id="move-left" type="button" disabled aria-label="Move left" data-label-en="Move left" data-label-zh="向左移动">←</button>
+          <span class="lane-readout"><span data-en="Lane" data-zh="通道">Lane</span> <b id="lane-value">4 / 8</b></span>
+          <button id="move-right" type="button" disabled aria-label="Move right" data-label-en="Move right" data-label-zh="向右移动">→</button>
+          <button id="fire-button" type="button" disabled class="fire-button" data-en="Fire · Space" data-zh="开火 · 空格">Fire · Space</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="arcade-rules" aria-labelledby="rules-title"><div><p class="page-context" data-en="How to play" data-zh="玩法">How to play</p><h2 id="rules-title" data-en="Match first. Fire second." data-zh="先匹配，再开火。">Match first. Fire second.</h2></div><ol><li data-en="Toggle the eight switches to form the target's byte. The binary and hexadecimal readouts represent the same value." data-zh="切换八个位开关，使当前字节与目标相同。二进制与十六进制读数代表同一数值。">Toggle the eight switches to form the target's byte. The binary and hexadecimal readouts represent the same value.</li><li data-en="Move to the target's lane and fire. A matching shot clears it; a mismatch leaves it falling." data-zh="移动到目标所在通道并开火。编码匹配即可清除目标；不匹配时目标继续下落。">Move to the target's lane and fire. A matching shot clears it; a mismatch leaves it falling.</li><li data-en="An escaped target costs one life. Every third consecutive hit raises the score multiplier; every five hundred points adds a wave." data-zh="目标逃脱会损失一条生命。连续命中三次后得分倍率上升；每得五百分进入下一波。">An escaped target costs one life. Every third consecutive hit raises the score multiplier; every five hundred points adds a wave.</li></ol><p class="arcade-keyhelp" id="arcade-a11y-help" data-en="Keys 1–8 toggle bits · ←/→ move · Space fires · P pauses. Click/tap an arena lane to position the player. Touch players can use the visible controls." data-zh="按 1–8 切换位 · ←/→ 移动 · 空格开火 · P 暂停。触屏玩家可使用页面上的按钮。">Keys 1–8 toggle bits · ←/→ move · Space fires · P pauses. Click/tap an arena lane to position the player. Touch players can use the visible controls.</p></section>
+    <p class="arcade-provenance" data-en="This independent implementation takes the broad binary-to-hex target-matching idea as inspiration. Falling targets, an eight-lane arena, projectiles, lives, combos, difficulty progression, effects and sound controls are new portfolio features; they are not claims about the FIT2102 assignment submission. No coursework source, tests or assets are included." data-zh="本独立实现以二进制与十六进制目标匹配这一宽泛概念为灵感。下落目标、八通道场地、投射物、生命、连击、难度进阶、特效与音效控制均为作品集新增功能，不代表 FIT2102 作业提交的内容。未包含课程源代码、测试或素材。">This independent implementation takes the broad binary-to-hex target-matching idea as inspiration. Falling targets, an eight-lane arena, projectiles, lives, combos, difficulty progression, effects and sound controls are new portfolio features; they are not claims about the FIT2102 assignment submission. No coursework source, tests or assets are included.</p>
+  </main>
+  <footer class="site-footer"><a class="footer-mark" href="../../">EZ.</a><a class="footer-email" href="mailto:wzhe0035@student.monash.edu">wzhe0035@student.monash.edu</a><span>© <span id="footer-year">2026</span> Effy Zheng</span></footer>
+  <script src="../../main.js" defer></script><script type="module" src="game.mjs"></script>
+</body></html>

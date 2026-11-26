@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" role="img" aria-labelledby="title desc">
+  <title id="title">MiMo Strategy — evidence before scale</title>
+  <desc id="desc">A typographic editorial cover naming quality, latency, throughput, memory and cost as evaluation dimensions.</desc>
+  <rect width="640" height="800" fill="#d9e4c6"/>
+  <path d="M0 580h640v220H0z" fill="#243b32"/>
+  <path d="M44 45h552v710H44z" fill="none" stroke="#243b32" stroke-width="1" opacity=".42"/>
+  <text x="70" y="105" fill="#243b32" font-family="Arial,sans-serif" font-size="18" letter-spacing="4">INDEPENDENT / OPEN SOURCE</text>
+  <text x="68" y="273" fill="#243b32" font-family="Georgia,serif" font-size="112" letter-spacing="-8">MiMo</text>
+  <text x="72" y="337" fill="#243b32" font-family="Arial,sans-serif" font-size="37" letter-spacing="1">STRATEGY</text>
+  <path d="M72 380h496" stroke="#243b32" stroke-width="2"/>
+  <text x="72" y="430" fill="#243b32" font-family="Arial,sans-serif" font-size="18" letter-spacing="3">EVALUATE WHAT MATTERS</text>
+  <text x="72" y="642" fill="#f0eee5" font-family="Georgia,serif" font-size="39">quality / latency</text>
+  <text x="72" y="696" fill="#d9e4c6" font-family="Georgia,serif" font-size="39">throughput / cost</text>
+  <text x="72" y="742" fill="#f0eee5" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">EVIDENCE FIRST · TRADE-OFFS IN VIEW</text>
+</svg>

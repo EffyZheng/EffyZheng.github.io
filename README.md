@@ -22,7 +22,7 @@ python3 -m http.server 8080
 npx serve .
 ```
 
-Then visit `http://localhost:8080`.
+Then open the local preview URL printed by the server.
 
 ## Branch Convention
 

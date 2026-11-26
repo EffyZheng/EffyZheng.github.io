@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" role="img" aria-labelledby="title desc">
+  <title id="title">Japanese Learning Log — small steps, revisited</title>
+  <desc id="desc">An editorial composition around three Japanese characters and a recurring study interval.</desc>
+  <rect width="640" height="800" fill="#e8d9c7"/>
+  <circle cx="480" cy="184" r="104" fill="#d58c6d" opacity=".7"/>
+  <circle cx="480" cy="184" r="104" fill="none" stroke="#263a33" stroke-width="1" opacity=".55"/>
+  <path d="M0 566c160-64 299-64 640-8v242H0z" fill="#263a33"/>
+  <path d="M45 45h550v710H45z" fill="none" stroke="#263a33" stroke-width="1" opacity=".38"/>
+  <text x="72" y="105" fill="#263a33" font-family="Arial,sans-serif" font-size="17" letter-spacing="4">AN INDEPENDENT LEARNING TOOL</text>
+  <text x="70" y="365" fill="#263a33" font-family="serif" font-size="168">学習</text>
+  <text x="76" y="425" fill="#263a33" font-family="Arial,sans-serif" font-size="22" letter-spacing="3">RECALL · REVIEW · RETURN</text>
+  <text x="72" y="638" fill="#f0eee5" font-family="Georgia,serif" font-size="41">A little,</text>
+  <text x="72" y="692" fill="#f0eee5" font-family="Georgia,serif" font-size="41">again tomorrow.</text>
+  <text x="72" y="741" fill="#e8d9c7" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">LOCAL-FIRST / SM-2 / PERSONAL DATA OMITTED</text>
+</svg>

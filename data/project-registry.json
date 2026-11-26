@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-11-26",
+  "projects": [
+    {
+      "id": "pacman-lab",
+      "title": {
+        "en": "Pacman AI Arcade",
+        "zh": "Pacman AI 街机与搜索实验"
+      },
+      "date": "Nov 2026",
+      "origin": "independent-ai-assisted-modernization",
+      "version": "browser experience v1",
+      "caseStudy": "/projects/algorithm-arcade.html",
+      "experience": {
+        "type": "browser-game",
+        "version": "v1",
+        "route": "/play/pacman-arcade/",
+        "label": {
+          "en": "Play the AI arcade",
+          "zh": "游玩 AI 街机"
+        }
+      },
+      "cover": "/assets/pacman-agents-cover.svg",
+      "summary": {
+        "en": "Play a newly authored maze, switch to a reactive A* autopilot, inspect five real search algorithms, and compare separate value-iteration and Q-learning navigation models.",
+        "zh": "在新编写的迷宫中游玩，切换到实时 A* 自动驾驶，逐步查看五种真实搜索算法，并比较独立的价值迭代与 Q-learning 导航模型。"
+      },
+      "dependencies": [
+        {
+          "name": "Browser ES modules",
+          "version": "native APIs; no third-party runtime"
+        }
+      ],
+      "related": [
+        "git-inspector-v2",
+        "tiptop-v2"
+      ],
+      "aiDisclosure": "AI-assisted independent implementation; does not reproduce the historical FIT3080 assignments."
+    },
+    {
+      "id": "git-inspector-v2",
+      "title": {
+        "en": "Git Repository Inspector V2",
+        "zh": "Git 仓库检查器 V2"
+      },
+      "date": "Nov 2026",
+      "origin": "independent-developer-tool",
+      "version": "0.1.0",
+      "caseStudy": "/projects/git-repository-inspector-v2.html",
+      "experience": {
+        "type": "developer-tool",
+        "version": "0.1.0 report",
+        "route": "/assets/git-inspector-v2-demo-report.html",
+        "label": {
+          "en": "Inspect the sample report",
+          "zh": "查看示例报告"
+        }
+      },
+      "cover": "/assets/git-inspector-v2-report.png",
+      "summary": {
+        "en": "A read-only Python CLI analyzes local Git history, refs, status, file mix and churn; the linked standalone report is generated from synthetic repository data.",
+        "zh": "只读 Python 命令行工具分析本地 Git 历史、引用、状态、文件类型与变更频率；所链接的独立报告使用合成仓库数据生成。"
+      },
+      "dependencies": [
+        {
+          "name": "Python",
+          "version": ">=3.10"
+        },
+        {
+          "name": "Click",
+          "version": ">=8.1,<9"
+        },
+        {
+          "name": "Git",
+          "version": "local executable"
+        }
+      ],
+      "related": [
+        "pacman-lab",
+        "tiptop-v2"
+      ],
+      "aiDisclosure": "AI-assisted independent tool; the sample report contains synthetic data and no private repository details."
+    },
+    {
+      "id": "tiptop-v2",
+      "title": {
+        "en": "TipTop V2 — Photo Journal",
+        "zh": "TipTop V2 — 照片日记平台"
+      },
+      "date": "Nov 2026",
+      "origin": "independent-product",
+      "version": "0.1.0 local MVP",
+      "caseStudy": "/projects/tiptop-v2.html",
+      "experience": {
+        "type": "browser-sandbox",
+        "version": "portfolio sandbox v1",
+        "route": "/play/tiptop-v2/",
+        "label": {
+          "en": "Explore synthetic feed",
+          "zh": "体验合成动态流"
+        }
+      },
+      "cover": "/assets/tiptop-v2-feed.png",
+      "summary": {
+        "en": "A runnable Flask and SQLite photo-sharing MVP with accounts, follows, image posts, comments, likes and a paginated feed. Backend use is local-only.",
+        "zh": "可本地运行的 Flask 与 SQLite 照片分享 MVP，支持账号、关注、图片动态、评论、点赞与分页动态流；后端仅限本地使用。"
+      },
+      "dependencies": [
+        {
+          "name": "Flask",
+          "version": "3.1.2"
+        },
+        {
+          "name": "SQLite",
+          "version": "Python standard library"
+        }
+      ],
+      "related": [
+        "git-inspector-v2",
+        "japanese-log"
+      ],
+      "aiDisclosure": "Independent MVP and portfolio sandbox were developed with Codex assistance; no hosted service is implied."
+    },
+    {
+      "id": "japanese-log",
+      "title": {
+        "en": "Japanese Learning Log",
+        "zh": "日语学习记录工具"
+      },
+      "date": "Jul 2026",
+      "origin": "independent",
+      "version": "local application + synthetic browser session",
+      "caseStudy": "/projects/japanese-learning-log.html",
+      "experience": {
+        "type": "browser-playground",
+        "version": "synthetic review v1",
+        "route": "/play/japanese-review/",
+        "label": {
+          "en": "Review synthetic vocabulary",
+          "zh": "复习合成词汇"
+        }
+      },
+      "cover": "/assets/japanese-learning-log-cover.svg",
+      "summary": {
+        "en": "A local Python service and browser interface organize review sessions with SM-2-style intervals; this public demo uses synthetic vocabulary and stores no personal progress.",
+        "zh": "本地 Python 服务与浏览器界面按 SM-2 风格间隔组织复习；公开演示使用合成词汇，不保存个人学习进度。"
+      },
+      "dependencies": [
+        {
+          "name": "Python",
+          "version": "standard library"
+        },
+        {
+          "name": "Browser APIs",
+          "version": "native"
+        }
+      ],
+      "related": [
+        "tiptop-v2"
+      ],
+      "aiDisclosure": "The synthetic browser session is an AI-assisted portfolio demonstration, not personal study history."
+    },
+    {
+      "id": "mimo-guide",
+      "title": {
+        "en": "MiMo Strategy Setup Guide",
+        "zh": "MiMo Strategy 配置指南"
+      },
+      "date": "Nov 2026",
+      "origin": "independent-guide",
+      "version": "guide v1",
+      "caseStudy": "/projects/mimo-strategy.html",
+      "experience": {
+        "type": "developer-guide",
+        "version": "v1",
+        "route": "/play/mimo-strategy/",
+        "label": {
+          "en": "Read the setup guide",
+          "zh": "查看配置指南"
+        }
+      },
+      "cover": "/assets/mimo-strategy-cover.svg",
+      "summary": {
+        "en": "A source-referenced guide to inspecting and configuring a public Codex skill. It links upstream material without redistributing it or asserting a license.",
+        "zh": "一份引用上游资料的 Codex 技能检查与配置指南；仅提供上游链接，不再分发其内容，也不主张其许可证状态。"
+      },
+      "dependencies": [
+        {
+          "name": "Git",
+          "version": "local installation required for upstream commands"
+        }
+      ],
+      "related": [
+        "git-inspector-v2"
+      ],
+      "aiDisclosure": "The guide was AI-assisted; upstream skill source is not included."
+    }
+  ]
+}

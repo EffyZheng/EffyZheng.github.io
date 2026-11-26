@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" role="img" aria-labelledby="title desc">
+  <title id="title">Fake Food Review Detector — Signals, not certainty</title>
+  <desc id="desc">Conceptual editorial artwork showing text-review signals that feed a heuristic score. It is not a captured detector result.</desc>
+  <rect width="640" height="800" fill="#d9d7c8"/>
+  <path d="M0 0h640v800H0z" fill="#222a25"/>
+  <path d="M0 0h640v142H0z" fill="#d5aa72"/>
+  <text x="46" y="58" fill="#202521" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3">TEAM PROTOTYPE / REVIEW SIGNALS</text>
+  <text x="44" y="117" fill="#202521" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="1">REVIEW SIGNALS</text>
+  <text x="44" y="232" fill="#f0eee5" font-family="Georgia,serif" font-size="77" letter-spacing="-5">Signal,</text>
+  <text x="44" y="308" fill="#f0eee5" font-family="Georgia,serif" font-size="77" letter-spacing="-5">not proof.</text>
+  <path d="M48 355h544" stroke="#728a73" stroke-width="2"/>
+  <text x="48" y="405" fill="#c6d6bb" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">HEURISTIC INPUTS</text>
+  <g font-family="Arial,sans-serif" font-size="19" fill="#f0eee5">
+    <text x="50" y="468">01</text><text x="100" y="468">phrase patterns</text>
+    <text x="50" y="523">02</text><text x="100" y="523">text signals</text>
+    <text x="50" y="578">03</text><text x="100" y="578">sentiment polarity</text>
+  </g>
+  <g fill="#d5aa72">
+    <circle cx="556" cy="460" r="4"/><circle cx="556" cy="515" r="4"/><circle cx="556" cy="570" r="4"/>
+  </g>
+  <path d="M573 460v110" stroke="#d5aa72" stroke-width="1" opacity=".75"/>
+  <path d="M48 635h544" stroke="#67736b" stroke-width="1"/>
+  <text x="48" y="690" fill="#f0eee5" font-family="Georgia,serif" font-size="29">Flask · JSON API · Lambda config</text>
+</svg>

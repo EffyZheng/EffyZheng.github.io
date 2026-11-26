@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202521">
+  <meta name="description" content="An independent browser-native eight-bit ring puzzle.">
+  <title>Bit Flip · Ring Puzzle</title>
+  <script>(()=>{const r=document.documentElement;try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')r.dataset.theme=t}catch{}r.classList.add('js-enabled')})()</script>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="game.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body data-page="bit-flip-play" data-title-en="Bit Flip · Ring Puzzle" data-title-zh="Bit Flip · 环形位谜题">
+  <a class="skip-link" href="#main" data-en="Skip to main content" data-zh="跳到主要内容">Skip to main content</a>
+  <header class="site-header" id="top">
+    <a class="wordmark" href="../../" aria-label="Effy Zheng, home">Effy Zheng<span aria-hidden="true">.</span></a>
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="../../" data-en="Home" data-zh="首页">Home</a>
+      <a href="../../projects/" aria-current="page" data-en="Projects" data-zh="项目">Projects</a>
+      <a href="../../about/" data-en="About" data-zh="关于">About</a>
+      <a href="../../explore/" data-en="Explore" data-zh="探索">Explore</a>
+      <a href="../../contact/" data-en="Contact" data-zh="联系">Contact</a>
+    </nav>
+    <div class="site-controls" role="group" aria-label="Page settings">
+      <button id="language-toggle" type="button" aria-label="Switch to Chinese">中文</button>
+      <button id="theme-toggle" type="button" aria-label="Switch to light theme">Light</button>
+    </div>
+  </header>
+
+  <main id="main" class="bit-play-page">
+    <a class="case-back" href="../../playground/"><span aria-hidden="true">←</span><span data-en="Back to projects" data-zh="返回项目">Back to projects</span></a>
+    <header class="bit-play-heading">
+      <p class="section-kicker" data-en="Independent browser experiment · not the FIT2102 assignment game" data-zh="独立浏览器实验 · 并非 FIT2102 作业游戏">Independent browser experiment · not the FIT2102 assignment game</p>
+      <h1 data-en="A ring of bits." data-zh="环形位谜题。">A ring of bits.</h1>
+      <p class="bit-play-lead" data-en="Clear the byte by turning neighboring bits together. Each move is a real XOR state transition, generated and rendered in your browser." data-zh="通过同时翻转相邻位来清空一个字节。每一步都在浏览器中执行真实的 XOR 状态转移并即时呈现。">Clear the byte by turning neighboring bits together. Each move is a real XOR state transition, generated and rendered in your browser.</p>
+    </header>
+
+    <section class="bit-play-layout" aria-labelledby="play-title">
+      <div class="bit-play-instructions">
+        <p class="page-context" data-en="The rule" data-zh="规则">The rule</p>
+        <h2 id="play-title" data-en="Tap one bit; flip three." data-zh="点按一位，翻转三位。">Tap one bit; flip three.</h2>
+        <p data-en="Choose any position. It and its two neighbors on the ring toggle between 0 and 1. Reach the all-zero target. The byte wraps at both ends." data-zh="选择任意位置，该位及环上的左右相邻位会在 0 与 1 之间翻转。目标是得到全零状态。字节首尾相连。">Choose any position. It and its two neighbors on the ring toggle between 0 and 1. Reach the all-zero target. The byte wraps at both ends.</p>
+        <p class="bit-target"><span data-en="Target" data-zh="目标">Target</span><code>00000000</code><span>·</span><code>0x00</code></p>
+        <p class="bit-nojs" data-en="Example state: 01011010 (0x5A). Turn on JavaScript to play; this page remains readable without it." data-zh="示例状态：01011010（0x5A）。启用 JavaScript 后即可游玩；禁用脚本时仍可阅读规则。">Example state: 01011010 (0x5A). Turn on JavaScript to play; this page remains readable without it.</p>
+        <div class="bit-controls" role="group" aria-labelledby="play-title">
+          <button id="new-puzzle" type="button" disabled data-en="New puzzle" data-zh="新谜题">New puzzle</button>
+          <button id="reset-puzzle" type="button" disabled data-en="Reset" data-zh="重置">Reset</button>
+          <button id="undo-move" type="button" disabled data-en="Undo" data-zh="撤销">Undo</button>
+        </div>
+        <p class="bit-key-help" data-en="Keyboard: focus a bit and press Enter or Space. Use ←/→ to move focus; keys 1–8 also toggle the matching position." data-zh="键盘：聚焦某一位后按 Enter 或空格。使用 ←/→ 移动焦点；按 1–8 也可翻转对应位置。">Keyboard: focus a bit and press Enter or Space. Use ←/→ to move focus; keys 1–8 also toggle the matching position.</p>
+      </div>
+
+      <div class="bit-play-board" role="region" aria-labelledby="bit-current-label">
+        <p id="bit-current-label" class="bit-board-label" data-en="Current byte" data-zh="当前字节">Current byte</p>
+        <ol id="bit-board" class="bit-board" aria-labelledby="bit-current-label"></ol>
+        <div class="bit-readout"><span><span data-en="Binary" data-zh="二进制">Binary</span><code id="binary-readout">01011010</code></span><span><span>Hex</span><code id="hex-readout">0x5A</code></span><span><span data-en="Moves" data-zh="步数">Moves</span><code id="move-readout">—</code></span></div>
+        <p id="game-status" class="bit-game-status" aria-live="polite" aria-atomic="true" data-en="The board below is a static example until the game script starts." data-zh="游戏脚本启动前，下方棋盘仅作为静态示例。">The board below is a static example until the game script starts.</p>
+        <div class="bit-static-board" aria-hidden="true"><span>0</span><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>1</span><span>0</span></div>
+      </div>
+    </section>
+    <p class="bit-provenance" data-en="This small puzzle is an independent, AI-assisted portfolio experiment. It shares only the broad idea of changing bits with the historical coursework; its ring-toggle rules and implementation are new. No coursework source, tests or assets are used here." data-zh="这款小谜题是独立完成并使用 AI 辅助的作品集实验。它与历史课程作业仅共享“翻转位”的宽泛概念；环形翻转规则和实现均为新设计，未使用课程源代码、测试或素材。">This small puzzle is an independent, AI-assisted portfolio experiment. It shares only the broad idea of changing bits with the historical coursework; its ring-toggle rules and implementation are new. No coursework source, tests or assets are used here.</p>
+  </main>
+
+  <footer class="site-footer"><a class="footer-mark" href="../../">EZ.</a><a class="footer-email" href="mailto:wzhe0035@student.monash.edu">wzhe0035@student.monash.edu</a><span>© <span id="footer-year">2026</span> Effy Zheng</span></footer>
+  <script src="../../main.js" defer></script>
+  <script type="module" src="game.mjs"></script>
+</body>
+</html>

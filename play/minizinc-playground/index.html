@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202521">
+  <meta name="description" content="Write a tiny finite-domain model and run a real browser constraint solver.">
+  <title>Small Model Lab · MiniZinc-Lite</title>
+  <script>(()=>{const r=document.documentElement;try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')r.dataset.theme=t}catch{}r.classList.add('js-enabled')})()</script>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body data-page="minizinc-playground" data-title-en="Small Model Lab · MiniZinc-Lite" data-title-zh="小模型实验室 · MiniZinc-Lite">
+  <a class="skip-link" href="#main" data-en="Skip to main content" data-zh="跳到主要内容">Skip to main content</a>
+  <header class="site-header" id="top">
+    <a class="wordmark" href="../../" aria-label="Effy Zheng, home">Effy Zheng<span aria-hidden="true">.</span></a>
+    <nav class="primary-nav" aria-label="Primary navigation"><a href="../../" data-en="Home" data-zh="首页">Home</a><a href="../../projects/" aria-current="page" data-en="Projects" data-zh="项目">Projects</a><a href="../../about/" data-en="About" data-zh="关于">About</a><a href="../../explore/" data-en="Explore" data-zh="探索">Explore</a><a href="../../contact/" data-en="Contact" data-zh="联系">Contact</a></nav>
+    <div class="site-controls" role="group" aria-label="Page settings"><button id="language-toggle" type="button" aria-label="Switch to Chinese">中文</button><button id="theme-toggle" type="button" aria-label="Switch to light theme">Light</button></div>
+  </header>
+  <main class="constraint-lab" id="main">
+    <a class="case-back" href="../../playground/"><span aria-hidden="true">←</span><span data-en="Back to Playground" data-zh="返回互动实验室">Back to Playground</span></a>
+    <header class="constraint-heading"><p class="section-kicker" data-en="Independent browser experiment · finite-domain CSP" data-zh="独立浏览器实验 · 有限域约束满足">Independent browser experiment · finite-domain CSP</p><h1 data-en="A model, made solvable." data-zh="让模型找到解。">A model, made solvable.</h1><p class="constraint-lead" data-en="Write a small integer model and run an actual deterministic backtracking solver. Follow how domain bounds and partial constraints prune the search." data-zh="编写一个小型整数模型，并运行真实、确定性的回溯求解器。观察定义域与部分约束如何剪枝。">Write a small integer model and run an actual deterministic backtracking solver. Follow how domain bounds and partial constraints prune the search.</p></header>
+    <section class="model-workspace" aria-labelledby="model-title">
+      <div class="model-editor">
+        <div class="model-editor-head"><div><p class="page-context" data-en="The model" data-zh="模型">The model</p><h2 id="model-title" data-en="Edit the constraints" data-zh="编辑约束">Edit the constraints</h2></div><button id="load-example" type="button" data-en="Load example" data-zh="载入示例">Load example</button></div>
+        <label class="model-label" for="model-input" data-en="Tiny CSP source" data-zh="小型 CSP 源码">Tiny CSP source</label>
+        <textarea id="model-input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="syntax-help" disabled>var sun in 1..4;
+var moon in 1..4;
+constraint sun + moon = 5;
+constraint sun != moon;
+solve satisfy;</textarea>
+        <p class="model-help" id="syntax-help" data-en="Syntax: var name in low..high; · constraint linear-expression RELATION linear-expression; · solve satisfy;. Expressions use integer constants, variables, + and -. Relations: =, !=, &lt;, &lt;=, &gt;, &gt;=. No multiplication, arrays or sets." data-zh="语法：var 名称 in 下界..上界; · constraint 线性表达式 比较符 线性表达式; · solve satisfy;。表达式仅支持整数常量、变量、+ 与 -；比较符为 =、!=、&lt;、&lt;=、&gt;、&gt;=。不支持乘法、数组或集合。">Syntax: var name in low..high; · constraint linear-expression RELATION linear-expression; · solve satisfy;. Expressions use integer constants, variables, + and -. Relations: =, !=, &lt;, &lt;=, &gt;, &gt;=. No multiplication, arrays or sets.</p>
+        <div class="model-actions"><button id="solve-model" type="button" disabled data-en="Solve model" data-zh="求解模型">Solve model</button><span data-en="Runs locally in this browser" data-zh="仅在本地浏览器运行">Runs locally in this browser</span></div>
+        <p class="model-static" data-en="Example outcome: sun + moon = 5 with 1..4 domains and sun ≠ moon has four ordered assignments. Turn on JavaScript to edit and solve models; the grammar and example remain readable here." data-zh="示例结果：sun、moon 的定义域均为 1..4，且 sun + moon = 5、sun ≠ moon 时有四组有序赋值。启用 JavaScript 后可编辑并求解；此处仍保留语法与示例说明。">Example outcome: sun + moon = 5 with 1..4 domains and sun ≠ moon has four ordered assignments. Turn on JavaScript to edit and solve models; the grammar and example remain readable here.</p>
+      </div>
+      <div class="model-results" aria-labelledby="results-title">
+        <div class="results-heading"><div><p class="page-context" data-en="Solver output" data-zh="求解器输出">Solver output</p><h2 id="results-title" data-en="Waiting for a model" data-zh="等待模型">Waiting for a model</h2></div><div class="solver-stats"><span><small data-en="Nodes" data-zh="节点">Nodes</small><strong id="node-count">—</strong></span><span><small data-en="Pruned" data-zh="剪枝">Pruned</small><strong id="pruned-count">—</strong></span><span><small data-en="Solutions" data-zh="解">Solutions</small><strong id="solution-count">—</strong></span></div></div>
+        <p id="solver-status" aria-live="polite" aria-atomic="true" data-en="Run the example or edit the model and solve it." data-zh="运行示例，或编辑模型后点击求解。">Run the example or edit the model and solve it.</p>
+        <div class="solutions-wrap" id="solutions-wrap"><p class="solution-placeholder" data-en="Solutions will appear here as assignments that satisfy the model." data-zh="满足模型约束的赋值将显示在这里。">Solutions will appear here as assignments that satisfy the model.</p></div>
+        <section class="search-trace" aria-labelledby="trace-title">
+          <div class="trace-heading"><div><p class="page-context" data-en="Actual solver events" data-zh="求解器实际事件">Actual solver events</p><h3 id="trace-title" data-en="Follow the search" data-zh="跟踪搜索过程">Follow the search</h3></div><span id="trace-count">0 / 0</span></div>
+          <p class="trace-intro" data-en="Step through the bounded event log captured while this model was solved. It is the solver's actual visit, prune and solution sequence. A prune shows the possible interval for (left side − right side) and the source line that ruled out that branch." data-zh="逐步查看求解此模型时记录的有限事件日志，事件来自真实的访问、剪枝与找解过程。剪枝事件会显示（左式 − 右式）的可能区间，以及排除此分支的源码行号。">Step through the bounded event log captured while this model was solved. It is the solver's actual visit, prune and solution sequence. A prune shows the possible interval for (left side − right side) and the source line that ruled out that branch.</p>
+          <div class="trace-controls" role="group" aria-labelledby="trace-title">
+            <button id="trace-previous" type="button" disabled data-en="Previous" data-zh="上一步">Previous</button>
+            <label class="projects-visually-hidden" for="trace-range" data-en="Search event" data-zh="搜索事件">Search event</label>
+            <input id="trace-range" type="range" min="0" max="0" value="0" disabled>
+            <button id="trace-next" type="button" disabled data-en="Next" data-zh="下一步">Next</button>
+          </div>
+          <p class="trace-current" id="trace-current" aria-live="polite" aria-atomic="true" data-en="Solve a model to inspect its search." data-zh="求解模型后可查看搜索过程。">Solve a model to inspect its search.</p>
+          <ol class="trace-context" id="trace-context" aria-labelledby="trace-title"></ol>
+          <p class="trace-cap-note" id="trace-cap-note" hidden data-en="The display reached its 500-event storage cap. Solver results and counts are unaffected." data-zh="显示记录已达到 500 个事件的存储上限；求解结果与计数不受影响。">The display reached its 500-event storage cap. Solver results and counts are unaffected.</p>
+        </section>
+      </div>
+    </section>
+    <section class="solver-notes"><div><p class="section-kicker" data-en="How this small solver works" data-zh="小型求解器的工作方式">How this small solver works</p><h2 data-en="Assign. Bound. Backtrack." data-zh="赋值、估界、回溯。">Assign. Bound. Backtrack.</h2></div><div class="solver-note-copy"><p data-en="Variables receive values in declaration order. After each partial assignment, the solver computes a minimum/maximum interval for each linear constraint using the remaining domains. If zero can no longer satisfy that relation, the branch is pruned; otherwise the search continues until a complete assignment is found." data-zh="变量按声明顺序赋值。每次部分赋值后，求解器根据剩余定义域计算线性约束的最小值和最大值。如果该区间已不可能满足关系式，就剪掉此分支；否则继续搜索，直到找到完整赋值。">Variables receive values in declaration order. After each partial assignment, the solver computes a minimum/maximum interval for each linear constraint using the remaining domains. If zero can no longer satisfy that relation, the branch is pruned; otherwise the search continues until a complete assignment is found.</p><p class="solver-limits" data-en="This is a new, AI-assisted educational CSP implementation—not a MiniZinc-compatible compiler and not the FIT2102 coursework solver. It supports at most 8 variables, 50 integer values per domain, 50,000 visited search nodes and 50 displayed solutions. Search runs locally; no model text is sent anywhere." data-zh="这是独立编写并使用 AI 辅助的教学型 CSP 实现，并非兼容 MiniZinc 的编译器，也不是 FIT2102 课程求解器。最多支持 8 个变量、每个定义域 50 个整数、50,000 个访问节点和 50 个展示解。搜索仅在本地执行，不会发送模型文本。">This is a new, AI-assisted educational CSP implementation—not a MiniZinc-compatible compiler and not the FIT2102 coursework solver. It supports at most 8 variables, 50 integer values per domain, 50,000 visited search nodes and 50 displayed solutions. Search runs locally; no model text is sent anywhere.</p></div></section>
+  </main>
+  <footer class="site-footer"><a class="footer-mark" href="../../">EZ.</a><a class="footer-email" href="mailto:wzhe0035@student.monash.edu">wzhe0035@student.monash.edu</a><span>© <span id="footer-year">2026</span> Effy Zheng</span></footer>
+  <script src="../../main.js" defer></script><script type="module" src="app.mjs"></script>
+</body>
+</html>

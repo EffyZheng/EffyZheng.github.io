@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="800" viewBox="0 0 640 800" role="img" aria-labelledby="title desc">
+  <title id="title">Bayesian reasoning — conceptual formula</title>
+  <desc id="desc">A typographic illustration of the relationship between prior belief, evidence likelihood and posterior belief. It is a general conceptual formula, not a project network diagram or course result.</desc>
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#182a38"/><stop offset=".55" stop-color="#384153"/><stop offset="1" stop-color="#714648"/></linearGradient>
+    <radialGradient id="field"><stop stop-color="#dc9876" stop-opacity=".52"/><stop offset="1" stop-color="#dc9876" stop-opacity="0"/></radialGradient>
+    <pattern id="grain" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".65" fill="#fff" opacity=".14"/></pattern>
+  </defs>
+  <rect width="640" height="800" fill="url(#ground)"/><rect width="640" height="800" fill="url(#grain)"/>
+  <ellipse cx="402" cy="346" rx="260" ry="220" fill="url(#field)"/>
+  <text x="48" y="60" fill="#e8e3d9" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">FIT3080 / BAYESIAN REASONING</text>
+  <text x="48" y="180" fill="#f7efe2" font-family="Georgia,serif" font-size="96" font-weight="700" letter-spacing="-5">P(H | E)</text>
+  <text x="52" y="236" fill="#e7c69c" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">BELIEF IN H, GIVEN EVIDENCE E</text>
+  <path d="M50 284H590" stroke="#f2e5d5" stroke-opacity=".34"/>
+  <text x="50" y="350" fill="#f4eadc" font-family="Arial,sans-serif" font-size="25">posterior</text>
+  <text x="50" y="395" fill="#f0bd83" font-family="Georgia,serif" font-size="43">∝</text>
+  <text x="110" y="395" fill="#f4eadc" font-family="Arial,sans-serif" font-size="25">likelihood</text>
+  <text x="258" y="395" fill="#f0bd83" font-family="Georgia,serif" font-size="40">×</text>
+  <text x="310" y="395" fill="#f4eadc" font-family="Arial,sans-serif" font-size="25">prior</text>
+  <text x="50" y="460" fill="#c9d1d0" font-family="Arial,sans-serif" font-size="17">Evidence changes what a model believes.</text>
+  <path d="M50 520H590" stroke="#f2e5d5" stroke-opacity=".34"/>
+  <text x="48" y="650" fill="#f7efe2" font-family="Georgia,serif" font-size="65" font-weight="700" letter-spacing="-3">Evidence</text>
+  <text x="48" y="724" fill="#f7efe2" font-family="Georgia,serif" font-size="65" font-weight="700" letter-spacing="-3">changes the view.</text>
+  <text x="590" y="774" text-anchor="end" fill="#e8d9cb" font-family="Arial,sans-serif" font-size="11" letter-spacing="1.3">CONCEPTUAL · NOT A NETWORK OR RESULT</text>
+</svg>

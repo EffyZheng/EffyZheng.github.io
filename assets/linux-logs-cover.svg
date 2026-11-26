@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="800" viewBox="0 0 640 800" role="img" aria-labelledby="title desc">
+  <title id="title">Linux log analysis — conceptual cover</title>
+  <desc id="desc">A typographic poster for the documented logtool commands: summary, service, failed login, active host and report. It is not a terminal capture or test output.</desc>
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111b1b"/><stop offset=".55" stop-color="#172827"/><stop offset="1" stop-color="#26352f"/></linearGradient>
+    <linearGradient id="signal" x1="0" x2="1"><stop stop-color="#f0b862"/><stop offset=".48" stop-color="#f5d2a1"/><stop offset="1" stop-color="#d9ede0"/></linearGradient>
+    <pattern id="paper-grain" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".6" fill="#d8eadf" opacity=".13"/><circle cx="8" cy="8" r=".45" fill="#f0b862" opacity=".11"/></pattern>
+  </defs>
+  <rect width="640" height="800" fill="url(#ground)"/>
+  <rect width="640" height="800" fill="url(#paper-grain)"/>
+  <path d="M46 58H594" stroke="#d9e6d9" stroke-opacity=".34"/>
+  <text x="48" y="43" fill="#dce8dc" font-family="Arial,sans-serif" font-size="15" letter-spacing="2">LINUX / LOGTOOL</text>
+  <text x="592" y="43" fill="#f0b862" font-family="monospace" font-size="13" text-anchor="end">BASH</text>
+
+  <path d="M48 110H592" stroke="#d9e6d9" stroke-opacity=".25"/>
+  <text x="48" y="266" fill="#99aaa1" font-family="monospace" font-size="12" letter-spacing="1.5">DOCUMENTED COMMANDS</text>
+
+  <g font-family="monospace" font-size="17" font-weight="600">
+    <text x="48" y="312" fill="#f0b862">summary</text>
+    <text x="236" y="312" fill="#d8e0d7">service</text>
+    <text x="408" y="312" fill="#a9d8d1">failed-login</text>
+    <text x="48" y="358" fill="#d7c1e8">active-host</text>
+    <text x="236" y="358" fill="#e5dfcf">report</text>
+  </g>
+  <path d="M48 444H592" stroke="#d9e6d9" stroke-opacity=".26"/>
+
+  <text x="42" y="530" fill="url(#signal)" font-family="Arial,sans-serif" font-size="86" font-weight="700" letter-spacing="-6">Find the</text>
+  <text x="42" y="620" fill="#f3f0e4" font-family="Arial,sans-serif" font-size="102" font-weight="700" letter-spacing="-8">signal.</text>
+  <text x="48" y="691" fill="#c8d2c8" font-family="Arial,sans-serif" font-size="18">A shell tool for turning log files into focused summaries.</text>
+  <path d="M48 727H592" stroke="#d9e6d9" stroke-opacity=".32"/>
+  <text x="48" y="759" fill="#a9b6aa" font-family="Arial,sans-serif" font-size="12">Conceptual cover · command names from project documentation</text>
+  <text x="592" y="759" fill="#a9b6aa" font-family="monospace" font-size="12" text-anchor="end">NO TEST OUTPUT</text>
+</svg>
