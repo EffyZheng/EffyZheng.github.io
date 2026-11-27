@@ -672,7 +672,7 @@ html.gallery-snap-ready:has(.gallery-page),html:not(.js-enabled):has(.gallery-pa
  .home-orbit .bubble-projects{--x:78%;--y:19%;--size:clamp(164px,20vw,208px)}
  .home-orbit .bubble-about{--x:20%;--y:22%;--size:clamp(128px,14.4vw,146px)}
  .home-orbit .bubble-explore{--x:25%;--y:76%;--size:clamp(140px,17vw,180px)}
- .home-orbit .bubble-contact{--x:80%;--y:77%;--size:clamp(112px,13.5vw,142px)}
+ .home-orbit .bubble-contact{--x:80%;--y:82%;--size:clamp(112px,13.5vw,142px)}
  .home-orbit .bubble-playground{--x:66%;--y:50%;--size:clamp(100px,12vw,128px)}
  .home-orbit .motion-toggle{position:relative;left:auto;bottom:auto;margin:0}
 }
@@ -685,10 +685,31 @@ html.gallery-snap-ready:has(.gallery-page),html:not(.js-enabled):has(.gallery-pa
  .home-orbit .bubble-explore{--x:25%;--y:54%;--size:clamp(124px,35vw,140px)}
  .home-orbit .bubble-contact{--x:80%;--y:59%;--size:clamp(104px,28vw,112px)}
 .home-orbit .bubble-playground{--x:45%;--y:37%;--size:clamp(70px,20vw,82px)}
- .home-orbit .bubble-playground .bubble-label{font-size:clamp(.92rem,3.5vw,1.08rem)}
 }
+
 @media(max-width:360px){
  .primary-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 6px;align-items:center}
  .primary-nav a{justify-self:center;font-size:.76rem;white-space:nowrap}
  .home-orbit .home-copy h1{font-size:3.1rem}
+}
+
+/* Playground takes the upper-right position; Projects sits lower and smaller. */
+@media(min-width:1101px){
+ .home-orbit .bubble-playground{--x:90%;--y:20%;--size:clamp(220px,18vw,260px)}
+ .home-orbit .bubble-projects{--x:91%;--y:53%;--size:clamp(166px,12.8vw,184px)}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .home-orbit .bubble-playground{--x:84%;--y:20%;--size:clamp(204px,19vw,232px)}
+ .home-orbit .bubble-projects{--x:89%;--y:56%;--size:clamp(150px,14vw,170px)}
+ .home-orbit .bubble-contact{--x:80%;--y:82%;--size:clamp(112px,13.5vw,142px)}
+}
+@media(max-width:760px){
+ .home-orbit .bubble-playground{--x:78%;--y:18%;--size:clamp(138px,45vw,164px)}
+ .home-orbit .bubble-projects{--x:80%;--y:52%;--size:clamp(116px,38vw,142px)}
+ .home-orbit .bubble-contact{--x:80%;--y:77%;--size:clamp(104px,28vw,112px)}
+}
+@media(max-width:360px){
+ .home-orbit .bubble-playground{--x:77%;--y:18%;--size:clamp(138px,45vw,150px)}
+ .home-orbit .bubble-projects{--x:80%;--y:52%;--size:clamp(116px,38vw,128px)}
+ .home-orbit .bubble-contact{--x:77%;--y:78%;--size:104px}
 }

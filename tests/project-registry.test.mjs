@@ -24,9 +24,14 @@ test('experience counts reflect actual registry route types', () => {
 test('generated static catalog exposes all real experience and case-study links', async () => {
   await buildPlayground();
   const html = await readFile(resolve(root, 'playground/index.html'), 'utf8');
-  assert.match(html, /data-en="Try the idea\."/);
-  assert.match(html, /Explore search, data structures, parsing and play through small working studies/);
-  assert.doesNotMatch(html, /All route links work without JavaScript/);
+  assert.match(html, /class="gallery-page playground-gallery"/);
+  assert.match(html, /data-en="Try an idea\. See what happens\."/);
+  assert.match(html, /Choose a chapter from the timeline, or scroll naturally through the collection/);
+  assert.equal((html.match(/class="archive-entry play-stage/g) ?? []).length, 5);
+  assert.equal((html.match(/class="timeline-rail playground-timeline"/g) ?? []).length, 1);
+  assert.equal((html.match(/class="play-launch"/g) ?? []).length, 5);
+  assert.equal((html.match(/class="play-case"/g) ?? []).length, 5);
+  assert.doesNotMatch(html, /implementation|All route links work without JavaScript/);
   for (const project of registry.projects) {
     for (const experience of [project.experience, ...(project.additionalExperiences ?? [])].filter(Boolean)) {
       assert.ok(html.includes(`href="${experience.route}"`), `${project.id} experience link missing: ${experience.route}`);
