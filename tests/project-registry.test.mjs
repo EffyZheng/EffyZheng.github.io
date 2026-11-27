@@ -25,7 +25,8 @@ test('generated static catalog exposes all real experience and case-study links'
   await buildPlayground();
   const html = await readFile(resolve(root, 'playground/index.html'), 'utf8');
   assert.match(html, /data-en="Try the idea\."/);
-  assert.match(html, /All route links work without JavaScript/);
+  assert.match(html, /Explore search, data structures, parsing and play through small working studies/);
+  assert.doesNotMatch(html, /All route links work without JavaScript/);
   for (const project of registry.projects) {
     for (const experience of [project.experience, ...(project.additionalExperiences ?? [])].filter(Boolean)) {
       assert.ok(html.includes(`href="${experience.route}"`), `${project.id} experience link missing: ${experience.route}`);

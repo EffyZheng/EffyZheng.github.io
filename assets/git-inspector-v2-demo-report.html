@@ -6,7 +6,7 @@
 @media(max-width:720px){.columns{grid-template-columns:minmax(0,1fr)}.columns>section{min-width:0;overflow-wrap:anywhere}.columns table{table-layout:fixed}.columns td,.columns th{overflow-wrap:anywhere;word-break:break-word}}
 @media(prefers-color-scheme:dark){:root{--paper:#171d1c;--ink:#e7ece8;--muted:#a3b1ab;--rule:#3b4843;--signal:#7dd0b3;--signal-soft:#25483e;--panel:#222c28;--warm:#e2a083}}
 @media print{body{background:white;color:#111}main{max-width:none;padding:12mm}}
-</style><style>.filters{display:flex;flex-wrap:wrap;gap:14px 20px;margin:0 0 14px}.filters label{display:grid;gap:4px;color:var(--muted);font-size:.82rem}.filters select,.filters input{min-height:40px;min-width:190px;padding:8px 10px;border:1px solid var(--rule);border-radius:3px;background:var(--paper);color:var(--ink);font:inherit}.filters :focus-visible{outline:3px solid var(--signal);outline-offset:2px}.filter-status{color:var(--muted);font-size:.85rem}[hidden]{display:none!important}</style></head><body><main>
+</style><style>.filters{display:flex;flex-wrap:wrap;gap:14px 20px;margin:0 0 14px}.filters label{display:grid;gap:4px;color:var(--muted);font-size:.82rem}.filters select,.filters input{min-height:40px;min-width:190px;padding:8px 10px;border:1px solid var(--rule);border-radius:3px;background:var(--paper);color:var(--ink);font:inherit}.filters :focus-visible{outline:3px solid var(--signal);outline-offset:2px}.filter-status{color:var(--muted);font-size:.85rem}[hidden]{display:none!important}.portfolio-nav{width:min(calc(100% - 40px),1120px);min-height:66px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:24px;border-bottom:1px solid var(--rule);font:.82rem var(--sans)}.portfolio-nav>a{color:var(--ink);font-weight:700;text-decoration:none;letter-spacing:-.04em}.portfolio-nav>a span{color:var(--signal)}.portfolio-nav nav{display:flex;justify-content:center;gap:clamp(12px,2vw,26px)}.portfolio-nav nav a{color:var(--muted);text-decoration:none;text-underline-offset:5px}.portfolio-nav nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:1px}.portfolio-nav button{min-width:44px;min-height:44px;border:1px solid transparent;background:transparent;color:var(--muted);font:inherit;cursor:pointer}.portfolio-nav button:hover{border-color:var(--rule);color:var(--ink)}.portfolio-nav :focus-visible{outline:3px solid var(--signal);outline-offset:3px}@media(max-width:720px){.portfolio-nav{grid-template-columns:1fr auto;gap:8px 12px;padding:9px 0}.portfolio-nav nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:7px}.portfolio-nav nav a{font-size:.74rem}.portfolio-nav button{grid-column:2;grid-row:1}}@media(max-width:360px){.portfolio-nav nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.portfolio-nav nav a{text-align:center;white-space:nowrap;font-size:.72rem}}</style></head><body><header class="portfolio-nav"><a href="/" aria-label="Effy Zheng, home">Effy Zheng<span aria-hidden="true">.</span></a><nav class="primary-nav" aria-label="Primary navigation"><a href="/" data-en="Home" data-zh="首页">Home</a><a href="/projects/" data-en="Projects" data-zh="项目">Projects</a><a href="/playground/" aria-current="location" data-en="Playground" data-zh="互动实验室">Playground</a><a href="/about/" data-en="About" data-zh="关于">About</a><a href="/explore/" data-en="Explore" data-zh="探索">Explore</a><a href="/contact/" data-en="Contact" data-zh="联系">Contact</a></nav><button id="report-language" type="button" aria-label="Switch to Chinese">中文</button></header><main>
 <header><div><div class="kicker">Git field report / read-only inspection</div><h1>event-ledger</h1><p class="lede">A traceable snapshot of repository history, structure and working state. Activity counts describe recorded Git events; they do not measure engineering quality.</p></div>
 <div class="identity"><strong>main</strong><span>dc830f85f4d3</span><br><span>Clean working tree</span><br><span>Generated 2026-11-25 13:23 +08</span></div></header>
 <div class="measure"><div><b>3</b><span>commits in range</span></div><div><b>1</b><span>contributor names</span></div><div><b>2</b><span>branches + tags</span></div><div><b>3</b><span>tracked files at HEAD</span></div></div>
@@ -51,5 +51,26 @@
       pathStatus.textContent = `${count} matching paths`;
     });
   }
+})();
+</script><script>
+(() => {
+  const button = document.getElementById('report-language');
+  const labels = [...document.querySelectorAll('.portfolio-nav [data-en][data-zh]')];
+  let language = 'en';
+  try { language = localStorage.getItem('site-language') === 'zh' ? 'zh' : 'en'; } catch { /* English remains available when storage is blocked. */ }
+  const apply = next => {
+    language = next === 'zh' ? 'zh' : 'en';
+    document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
+    labels.forEach(node => { node.textContent = node.dataset[language]; });
+    const nav = document.querySelector('.portfolio-nav nav');
+    nav?.setAttribute('aria-label', language === 'zh' ? '主导航' : 'Primary navigation');
+    button.textContent = language === 'zh' ? 'English' : '中文';
+    button.setAttribute('aria-label', language === 'zh' ? 'Switch to English' : '切换到中文');
+  };
+  apply(language);
+  button.addEventListener('click', () => {
+    apply(language === 'en' ? 'zh' : 'en');
+    try { localStorage.setItem('site-language', language); } catch { /* This document still switches for the current visit. */ }
+  });
 })();
 </script></body></html>
